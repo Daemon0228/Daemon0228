@@ -1,16 +1,16 @@
-## Hi there 👋
+# Daemon
 
-<!--
-**2331629681/2331629681** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+```console
+daemon@github:~$ cat focus.txt
+applied machine learning · developer tools · mobile inference
+```
 
-Here are some ideas to get you started:
+I build tools in Python and Java. I’m interested in how models go from a training script to something you can run on a phone.
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+## Dog breed recognition
+
+| Project | What’s inside |
+| --- | --- |
+| [FSL_Dog_Project](https://github.com/2331629681/FSL_Dog_Project) | The Python side of the experiment. Few-shot classification, training and evaluation scripts, and model export for Android. |
+| [DogClassifier](https://github.com/2331629681/DogClassifier) | The Android side. A Java app for testing dog breed classification on a phone. |
+
