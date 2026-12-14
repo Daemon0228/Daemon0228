@@ -1,0 +1,49 @@
+Coding-agent-harness | Default task validation
+Revision  e3ccd01c33d0276cd864cba8bc46ce5835f07cf5
+Windows, Python 3.10.3, pytest 8.3.3
+
+PowerShell (from a clean checkout with pytest installed)
+$env:PYTEST_DISABLE_PLUGIN_AUTOLOAD='1'
+$env:PYTHONUTF8='1'
+python eval/validate_tasks.py
+
+Before the reference patch, the hidden test must return exit code 1 or 2.
+After the patch, both the hidden test and the whole suite must pass.
+An initial exit 2 can include a collection error, such as a missing import.
+The validator checks the fixtures. No model was run.
+
+校验器只接受初始退出码 1 或 2（包括收集测试时出错的情况）。
+应用参考补丁后，隐藏测试和整套测试都必须通过。此处没有运行模型。
+
+OK      t01_discount_rounding  bugfix (unfixed exit 1)
+OK      t02_cart_merge_alias  bugfix (unfixed exit 1)
+OK      t03_price_book_boundary  bugfix (unfixed exit 1)
+OK      t04_engine_shared_discounts  bugfix (unfixed exit 1)
+OK      t05_flash_sale_end  bugfix (unfixed exit 1)
+OK      t06_top_products_ties  bugfix (unfixed exit 1)
+OK      t07_quarter_edge  bugfix (unfixed exit 1)
+OK      t08_coupon_dup_case  bugfix (unfixed exit 1)
+OK      t09_float_weight_shipping  bugfix (unfixed exit 1)
+OK      t10_moving_average_window  bugfix (unfixed exit 1)
+OK      t11_human_size_boundary  bugfix (unfixed exit 1)
+OK      t12_refund_remaining  bugfix (unfixed exit 1)
+OK      t13_log_region_case  diagnosis (unfixed exit 1)
+OK      t14_nan_price_crash  diagnosis (unfixed exit 1)
+OK      t15_trailing_commas_import  diagnosis (unfixed exit 1)
+OK      t16_verbose_golden_failure  diagnosis (unfixed exit 1)
+OK      t17_log_prod_config  diagnosis (unfixed exit 1)
+OK      t18_legacy_date_format  diagnosis (unfixed exit 1)
+OK      t19_coupon_burn  diagnosis (unfixed exit 1)
+OK      t20_category_variants  diagnosis (unfixed exit 1)
+OK      t21_ship_date_cutoff  feature (unfixed exit 2)
+OK      t22_category_csv_report  feature (unfixed exit 2)
+OK      t23_reserve_many_availability  feature (unfixed exit 1)
+OK      t24_layered_config  feature (unfixed exit 2)
+OK      t25_event_log_summary  feature (unfixed exit 2)
+OK      t26_order_search  feature (unfixed exit 2)
+OK      t27_rename_tax_methods  refactor (unfixed exit 1)
+OK      t28_dedupe_csv_writers  refactor (unfixed exit 2)
+OK      t29_extract_stats_module  refactor (unfixed exit 2)
+OK      t30_status_constants  refactor (unfixed exit 2)
+
+30/30 tasks valid
