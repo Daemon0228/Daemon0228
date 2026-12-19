@@ -21,7 +21,7 @@ Across five evaluation batches I recorded **356 runs**. On 10 hard tasks, three 
 
 ![Mean cost in CNY and peak tokens per task. Baseline 0.1217 and 29,661. Summarize 0.4480 and 17,145. Spill 0.2925 and 17,909. Spill with append 0.2614 and 18,994.](assets/cost-peak.png)
 
-Mean steps rose from 28.1 to 33.7–38.6. Peak context alone misses the cost of extra calls. [Task data and calculations](benchmarks/harness.md)
+Mean steps rose from 28.1 to 33.7–38.6. Peak context alone misses the cost of extra calls. [Task data and calculations](benchmarks/harness.md) · [In-repo paired bootstrap verifier](https://github.com/Daemon0228/coding-agent-harness/blob/main/eval/verify_results.py)
 
 ## llm-gateway · 16 users sharing one quota account
 

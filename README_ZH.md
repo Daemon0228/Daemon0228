@@ -21,7 +21,7 @@
 
 ![10 道难题的平均费用与峰值上下文对比。不压缩为 0.1217 元、29,661 token。摘要为 0.4480 元、17,145 token。落盘为 0.2925 元、17,909 token。落盘加追加为 0.2614 元、18,994 token。](assets/cost-peak-zh.png)
 
-平均步数从 28.1 增至 33.7–38.6。只看单次请求的峰值，会漏掉额外调用的费用。[逐题数据与复算方法](benchmarks/harness-zh.md)
+平均步数从 28.1 增至 33.7–38.6。只看单次请求的峰值，会漏掉额外调用的费用。[逐题数据与复算方法](benchmarks/harness-zh.md) · [仓库内配对 Bootstrap 复算脚本](https://github.com/Daemon0228/coding-agent-harness/blob/main/eval/verify_results.py)
 
 ## llm-gateway · 16 人共用一个额度账户
 
