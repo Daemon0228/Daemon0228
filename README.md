@@ -25,7 +25,7 @@ Mean steps rose from 28.1 to 33.7–38.6. Peak context alone misses the cost of 
 
 ## llm-gateway · 16 users sharing one quota account
 
-Concurrent charges queued on a single MySQL row. Splitting the department account into eight shards raised the highest passing load from **20 to 80 requests/s** (and cut row-lock wait from **512.1 to 100.9 ms/bill**) in a local test with a mock upstream, with zero reconciliation diffs. Verified by 123 automated tests (88 real-container Testcontainers ITs, including Outbox + RabbitMQ Batch execution and six Toxiproxy fault scenarios). [Load stages and lock waits](benchmarks/gateway.md) · [Fault injection log](https://github.com/Daemon0228/llm-gateway/blob/main/docs/fault-injection.md)
+Concurrent charges queued on a single MySQL row. Splitting the department account into eight shards raised the highest passing load from **20 to 80 requests/s** (and cut row-lock wait from **512.1 to 100.9 ms/bill**) in a local test with a mock upstream, with zero reconciliation diffs. Verified by 138 automated tests (98 real-container Testcontainers ITs covering Outbox + RabbitMQ Batch execution, six Toxiproxy fault scenarios, OTel/Tempo tracing, versioned Redis auth fencing, inbound Anthropic `/v1/messages`, EWMA routing, and supplier cost reconciliation). [Load stages and lock waits](benchmarks/gateway.md) · [Fault injection log](https://github.com/Daemon0228/llm-gateway/blob/main/docs/fault-injection.md) · [S4 upgrade notes](https://github.com/Daemon0228/llm-gateway/blob/main/docs/milestones/S4-tracing-anthropic-ewma-reconcile.md)
 
 ## hybrid-fashion-agents · Keep the LLM out of the solver
 

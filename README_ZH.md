@@ -25,7 +25,7 @@
 
 ## llm-gateway · 16 人共用一个额度账户
 
-并发扣款都在等同一行锁。将部门账户拆成 8 个子账户后，本地模拟上游压测中，完整通过的最高档位从 **20 提升到 80 请求/秒**，每笔账单平均行锁等待从 **512.1 降至 100.9 ms**，两轮对账均无差异。仓库含 123 项自动化测试（88 项真实容器集成测试，覆盖 Outbox + RabbitMQ 批量任务与 6 项 Toxiproxy 故障注入）。[压测记录与锁等待](benchmarks/gateway-zh.md) · [故障注入实测](https://github.com/Daemon0228/llm-gateway/blob/main/docs/fault-injection.md)
+并发扣款都在等同一行锁。将部门账户拆成 8 个子账户后，本地模拟上游压测中，完整通过的最高档位从 **20 提升到 80 请求/秒**，每笔账单平均行锁等待从 **512.1 降至 100.9 ms**，两轮对账均无差异。仓库含 138 项自动化测试（98 项真实容器集成测试，覆盖 Outbox + RabbitMQ 批量任务、6 项 Toxiproxy 故障注入、OTel/Tempo 全链路追踪、版本化鉴权缓存、Anthropic `/v1/messages` 入站适配、EWMA 自适应路由与供应商成本对账）。[压测记录与锁等待](benchmarks/gateway-zh.md) · [故障注入实测](https://github.com/Daemon0228/llm-gateway/blob/main/docs/fault-injection.md) · [S4 升级实测](https://github.com/Daemon0228/llm-gateway/blob/main/docs/milestones/S4-tracing-anthropic-ewma-reconcile.md)
 
 ## hybrid-fashion-agents · 让 LLM 写约束，把求解交给求解器
 
