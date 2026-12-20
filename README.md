@@ -11,7 +11,7 @@ I build coding agents, neuro-symbolic planners, and LLM gateways in Python and J
 | [**hybrid-fashion-agents**](https://github.com/Daemon0228/hybrid-fashion-agents) | [LLM constraint translation + CP-SAT scheduling](https://github.com/Daemon0228/hybrid-fashion-agents/blob/main/fashion_agents/s5_planner/schedule.py#L160-L240), A\* planning & idempotent recovery |
 | [**agentic-rag**](https://github.com/Daemon0228/agentic-rag) | [Follow-up searches](https://github.com/Daemon0228/agentic-rag/blob/main/src/agentic_rag/agent/graph.py#L50-L80) guided by earlier evidence |
 | [**agent-forge-platform**](https://github.com/Daemon0228/agent-forge-platform) | [Approval checkpoints and event replay](https://github.com/Daemon0228/agent-forge-platform/blob/main/backend/tests/test_platform_e2e.py#L136-L198) in an end-to-end test |
-| [**tricouncil-desktop**](https://github.com/Daemon0228/tricouncil-desktop) | [Independent proposals and cross-review](https://github.com/Daemon0228/tricouncil-desktop/blob/main/app/council.py#L212-L294) by coding agents |
+| [**tricouncil-desktop**](https://github.com/Daemon0228/tricouncil-desktop) | [Independent proposals, blind cross-review, and decision-delta synthesis](https://github.com/Daemon0228/tricouncil-desktop/blob/main/app/council.py#L228-L322) by coding agents |
 | [**dsh-skills-manager**](https://github.com/Daemon0228/dsh-skills-manager) | [Preserving files](https://github.com/Daemon0228/dsh-skills-manager/blob/main/test/install.test.ts#L223-L269) when both update and rollback fail |
 | [**feed2llm**](https://github.com/Daemon0228/feed2llm) | [Concurrent downloads and sequential GPU transcription](https://github.com/Daemon0228/feed2llm/blob/main/feed2llm/cli.py#L176-L202) |
 
@@ -29,7 +29,7 @@ Concurrent charges queued on a single MySQL row. Splitting the department accoun
 
 ## hybrid-fashion-agents · Keep the LLM out of the solver
 
-On 60 synthetic multi-order schedules, CP-SAT proved optimal on **60/60** (p50 **0.04 s**) and cut weighted tardiness by **34.3%** over greedy. Direct LLM scheduling (`deepseek-v4.1-flash`, 9 cases) took **39k–68k tokens** and **3.7–7.1 min** per case with `6/9–8/9` validity. Having the LLM emit typed constraints for CP-SAT instead cut cost to **1.6k–2.0k tokens** and **4.9–6.4 s** with `39/39` (template) and `15/15` (hard) rule satisfaction, backed by 221 offline tests. [Raw eval logs](https://github.com/Daemon0228/hybrid-fashion-agents/tree/main/evals) · [Gap analysis](https://github.com/Daemon0228/hybrid-fashion-agents/blob/main/docs/GAP_ANALYSIS.md)
+On 60 synthetic multi-order schedules, CP-SAT proved optimal on **60/60** (p50 **0.04 s**) and cut weighted tardiness by **34.3%** over greedy. Direct LLM scheduling (`deepseek-v4.1-flash`, 9 cases) took **39k–68k tokens** (p50) and **3.7–7.1 min** per case with `6/9–8/9` validity. Having the LLM emit typed constraints for CP-SAT instead cut cost to **1.3k–2.0k tokens** (p50; mean `1.6k–2.0k`) and **4.9–6.4 s** with `37/39` (template) and `15/15` (hard) unfiltered truth satisfaction, backed by 222 offline tests. [Raw eval logs](https://github.com/Daemon0228/hybrid-fashion-agents/tree/main/evals) · [Gap analysis](https://github.com/Daemon0228/hybrid-fashion-agents/blob/main/docs/GAP_ANALYSIS.md)
 
 ## Can the tests detect a broken implementation?
 

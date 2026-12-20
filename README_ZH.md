@@ -11,7 +11,7 @@
 | [**hybrid-fashion-agents**](https://github.com/Daemon0228/hybrid-fashion-agents) | [LLM 约束翻译 + CP-SAT 多订单排程](https://github.com/Daemon0228/hybrid-fashion-agents/blob/main/fashion_agents/s5_planner/schedule.py#L160-L240)、A\* 符号规划与幂等断点续跑 |
 | [**agentic-rag**](https://github.com/Daemon0228/agentic-rag) | 用第一轮证据[构造下一轮检索](https://github.com/Daemon0228/agentic-rag/blob/main/src/agentic_rag/agent/graph.py#L50-L80) |
 | [**agent-forge-platform**](https://github.com/Daemon0228/agent-forge-platform) | [写入审批与断线续传](https://github.com/Daemon0228/agent-forge-platform/blob/main/backend/tests/test_platform_e2e.py#L136-L198)的端到端测试 |
-| [**tricouncil-desktop**](https://github.com/Daemon0228/tricouncil-desktop) | 多个 Agent [独立提案、互评和决议](https://github.com/Daemon0228/tricouncil-desktop/blob/main/app/council.py#L212-L294) |
+| [**tricouncil-desktop**](https://github.com/Daemon0228/tricouncil-desktop) | 多个 Agent [独立提案、匿名互评与决策变更汇总](https://github.com/Daemon0228/tricouncil-desktop/blob/main/app/council.py#L228-L322) |
 | [**dsh-skills-manager**](https://github.com/Daemon0228/dsh-skills-manager) | [更新和回滚都失败](https://github.com/Daemon0228/dsh-skills-manager/blob/main/test/install.test.ts#L223-L269)时保留旧文件 |
 | [**feed2llm**](https://github.com/Daemon0228/feed2llm) | [并发下载、串行转写](https://github.com/Daemon0228/feed2llm/blob/main/feed2llm/cli.py#L176-L202)音视频 |
 
@@ -29,7 +29,7 @@
 
 ## hybrid-fashion-agents · 让 LLM 写约束，把求解交给求解器
 
-在 60 组多订单合成排程上，CP-SAT **60/60 证明最优**（p50 **0.04 s**），加权拖期较贪心降 **34.3%**。让 LLM（`deepseek-v4.1-flash`，9 例）直接排程，每例需 **3.9–6.8 万 token**、耗时 **3.7–7.1 分钟**，合法率仅 `6/9–8/9`；改为让 LLM 输出类型化约束交给 CP-SAT 求解，消耗降至 **1.6k–2.0k token**、**4.9–6.4 秒**，规则满足率达 `39/39`（模板集）与 `15/15`（难例集），附 221 项离线测试。[原始评测数据](https://github.com/Daemon0228/hybrid-fashion-agents/tree/main/evals) · [局限与差距审计](https://github.com/Daemon0228/hybrid-fashion-agents/blob/main/docs/GAP_ANALYSIS.md)
+在 60 组多订单合成排程上，CP-SAT **60/60 证明最优**（p50 **0.04 s**），加权拖期较贪心降 **34.3%**。让 LLM（`deepseek-v4.1-flash`，9 例）直接排程，每例 p50 需 **3.9–6.8 万 token**、耗时 **3.7–7.1 分钟**，合法率仅 `6/9–8/9`；改为让 LLM 输出类型化约束交给 CP-SAT 求解，消耗降至 p50 **1.3k–2.0k token**（均值 `1.6k–2.0k`）、**4.9–6.4 秒**，未过滤真实规则满足率达 `37/39`（模板集）与 `15/15`（难例集），附 222 项离线测试。[原始评测数据](https://github.com/Daemon0228/hybrid-fashion-agents/tree/main/evals) · [局限与差距审计](https://github.com/Daemon0228/hybrid-fashion-agents/blob/main/docs/GAP_ANALYSIS.md)
 
 ## 评测题能检出错误吗？
 
