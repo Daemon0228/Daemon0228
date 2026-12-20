@@ -8,7 +8,7 @@
 | --- | --- |
 | [**coding-agent-harness**](https://github.com/Daemon0228/coding-agent-harness) | [并发读取、顺序写入](https://github.com/Daemon0228/coding-agent-harness/blob/main/harness/agent.py#L76-L102)，对比上下文压缩策略 |
 | [**llm-gateway**](https://github.com/Daemon0228/llm-gateway) | [分片预扣与升序加锁再平衡](https://github.com/Daemon0228/llm-gateway/blob/main/gateway/src/main/java/dev/daemon/gateway/billing/ChargeService.java#L43-L167)，缓解 MySQL 行锁争用 |
-| [**hybrid-fashion-agents**](https://github.com/Daemon0228/hybrid-fashion-agents) | [LLM 约束翻译 + CP-SAT 多订单排程](https://github.com/Daemon0228/hybrid-fashion-agents/blob/main/fashion_agents/s5_planner/schedule.py#L160-L240)、A\* 符号规划与幂等断点续跑 |
+| [**hybrid-fashion-agents**](https://github.com/Daemon0228/hybrid-fashion-agents) | [LLM 约束翻译 + CP-SAT 多订单排程](https://github.com/Daemon0228/hybrid-fashion-agents/blob/main/fashion_agents/s5_planner/schedule.py#L159-L263)、A\* 符号规划与幂等断点续跑 |
 | [**agentic-rag**](https://github.com/Daemon0228/agentic-rag) | 用第一轮证据[构造下一轮检索](https://github.com/Daemon0228/agentic-rag/blob/main/src/agentic_rag/agent/graph.py#L50-L80) |
 | [**agent-forge-platform**](https://github.com/Daemon0228/agent-forge-platform) | [写入审批与断线续传](https://github.com/Daemon0228/agent-forge-platform/blob/main/backend/tests/test_platform_e2e.py#L136-L198)的端到端测试 |
 | [**tricouncil-desktop**](https://github.com/Daemon0228/tricouncil-desktop) | 多个 Agent [独立提案、匿名互评与决策变更汇总](https://github.com/Daemon0228/tricouncil-desktop/blob/main/app/council.py#L228-L322) |
