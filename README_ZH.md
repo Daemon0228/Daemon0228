@@ -2,7 +2,7 @@
 
 我用 Python 和 Java 开发编程 Agent、神经符号规划系统与大模型网关，关注推理成本、并发计费、约束调度与故障恢复。
 
-[English](README.md)
+[English](README.md) · [2331629681@qq.com](mailto:2331629681@qq.com)
 
 | 项目 | 从这里看实现 |
 | --- | --- |

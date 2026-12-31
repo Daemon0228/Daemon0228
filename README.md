@@ -2,7 +2,7 @@
 
 I build coding agents, neuro-symbolic planners, and LLM gateways in Python and Java, focusing on inference cost, concurrent billing, scheduling and recovery.
 
-[简体中文](README_ZH.md)
+[简体中文](README_ZH.md) · [2331629681@qq.com](mailto:2331629681@qq.com)
 
 | Project | Where to start |
 | --- | --- |
